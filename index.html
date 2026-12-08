@@ -5,11 +5,16 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F1D19"></head><body>
+<meta name="theme-color" content="#0F1D19">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pampa Grain">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <template id="logo"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D2A23A" stroke-width="1.6"/><path d="M24 39V13" stroke="#D2A23A" stroke-width="1.6" stroke-linecap="round"/><g fill="#D2A23A"><ellipse cx="24" cy="11.5" rx="2" ry="3.4"/><ellipse cx="21" cy="17" rx="1.9" ry="3.3" transform="rotate(-32 21 17)"/><ellipse cx="27" cy="17" rx="1.9" ry="3.3" transform="rotate(32 27 17)"/><ellipse cx="21" cy="22.5" rx="1.9" ry="3.3" transform="rotate(-32 21 22.5)"/><ellipse cx="27" cy="22.5" rx="1.9" ry="3.3" transform="rotate(32 27 22.5)"/><ellipse cx="21" cy="28" rx="1.9" ry="3.3" transform="rotate(-32 21 28)"/><ellipse cx="27" cy="28" rx="1.9" ry="3.3" transform="rotate(32 27 28)"/></g></svg></template>
 
 <div id="login">
- <div class="side"><a class="brand" data-logo><span><b>Pampa Grain</b><small>CONSULTING</small></span></a>
+ <div class="side"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a class="brand" data-logo><span><b>Pampa Grain</b><small>CONSULTING</small></span></a><div class="langs" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div></div>
   <div><h1>Del campo argentino a más de 130 mercados.</h1><p class="mut">Portal de clientes: precios, calculadora FAS, seguimiento de cargas y documentación por destino.</p></div><p class="mut">© 2026 Pampa Grain Consulting</p></div>
  <form id="lf" novalidate><h2>Ingresar</h2>
   <label>Correo electrónico<input id="le" type="email" autocomplete="username" required></label>
@@ -20,7 +25,7 @@
 
 <div id="app">
  <aside><a class="brand" data-logo><span><b>Pampa Grain</b><small>CONSULTING</small></span></a>
-  <nav id="nav"></nav><div class="user"><div id="uname"></div><button class="btn ghost" id="out" style="margin-top:10px;width:100%">Cerrar sesión</button></div></aside>
+  <nav id="nav"></nav><div class="langs" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div><div class="user"><div id="uname"></div><button class="btn ghost" id="out" style="margin-top:10px;width:100%">Cerrar sesión</button></div></aside>
  <main>
   <section id="s-panel"><h2 id="hola"></h2><p class="mut">Cotizaciones del dólar en vivo · se actualizan cada 60 s · <span id="dts">cargando…</span></p><div class="grid" id="dol"></div>
    <h3 style="margin-top:32px">Resumen de tus cargas</h3><div class="grid" id="sum"></div></section>
@@ -44,4 +49,5 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+<script src="i18n.js"></script></body></html>

@@ -23,7 +23,7 @@ async function dolar(){try{const r=await fetch('https://dolarapi.com/v1/dolares'
 $('#ptb').innerHTML=G.map(g=>`<tr><td>${g[0]}</td><td>US$ ${fmt(g[1],0)}</td><td>${g[2]?'US$ '+fmt(g[2],0):'—'}</td><td class="${g[3]>0?'up':g[3]<0?'dn':''}">${g[3]>0?'▲':g[3]<0?'▼':'='} ${fmt(Math.abs(g[3]),1)}%</td><td>${fmt(g[4],1)}%</td><td><button class="btn ghost" data-f="${g[0]}">Calcular FAS</button></td></tr>`).join('');
 $('#ptb').onclick=e=>{const f=e.target.dataset.f;if(f){$('#fp').value=f;setP();go('fas')}};
 // FAS
-$('#fp').innerHTML=G.map(g=>`<option>${g[0]}</option>`).join('');
+$('#fp').innerHTML=G.map(g=>`<option value="${g[0]}">${g[0]}</option>`).join('');
 function setP(){const g=G.find(x=>x[0]==$('#fp').value);$('#ff').value=g[1];$('#fd').value=g[4];calc()}
 function calc(){const f=+$('#ff').value||0,d=f*(+$('#fd').value||0)/100,g=+$('#fg').value||0,fas=Math.max(f-d-g,0),dl=+($('#dol .big')?.textContent.replace(/[$.]/g,'').replace(',','.'))||0;
  $('#fr').textContent='US$ '+fmt(fas);$('#fars').textContent=dl?`≈ $ ${fmt(fas*dl)} ARS/t (dólar oficial venta)`:'';
@@ -59,6 +59,6 @@ const N={ar:[['08 dic','Avanza la siembra de soja en la zona núcleo con buena h
 function news(k){$('#nl').innerHTML=N[k].map(n=>`<div class="card"><div class="mut">${n[0]}</div><div><h3 style="font-size:1.1rem">${n[1]}</h3><div class="mut">${n[2]}</div></div></div>`).join('')}
 document.querySelector('.tabs').onclick=e=>{const k=e.target.dataset.n;if(!k)return;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b==e.target));news(k)};news('ar');
 // Contacto por mail
-$('#cf').onsubmit=e=>{e.preventDefault();location.href=`mailto:contacto@pampagrainconsulting.com.ar?subject=${encodeURIComponent($('#cs').value+' – '+U.n)}&body=${encodeURIComponent($('#cm').value)}`};
+$('#cf').onsubmit=e=>{e.preventDefault();location.href=`mailto:contacto@pampagrainconsulting.com.ar?subject=${encodeURIComponent($('#cs').selectedOptions[0].text+' – '+U.n)}&body=${encodeURIComponent($('#cm').value)}`};
 let s=null;try{s=sessionStorage.getItem('pg')}catch(_){}if(s&&USERS[s])start(s);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

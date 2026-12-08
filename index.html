@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pampa Grain Consulting · Portal de clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1D19"></head><body>
+<template id="logo"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#D2A23A" stroke-width="1.6"/><path d="M24 39V13" stroke="#D2A23A" stroke-width="1.6" stroke-linecap="round"/><g fill="#D2A23A"><ellipse cx="24" cy="11.5" rx="2" ry="3.4"/><ellipse cx="21" cy="17" rx="1.9" ry="3.3" transform="rotate(-32 21 17)"/><ellipse cx="27" cy="17" rx="1.9" ry="3.3" transform="rotate(32 27 17)"/><ellipse cx="21" cy="22.5" rx="1.9" ry="3.3" transform="rotate(-32 21 22.5)"/><ellipse cx="27" cy="22.5" rx="1.9" ry="3.3" transform="rotate(32 27 22.5)"/><ellipse cx="21" cy="28" rx="1.9" ry="3.3" transform="rotate(-32 21 28)"/><ellipse cx="27" cy="28" rx="1.9" ry="3.3" transform="rotate(32 27 28)"/></g></svg></template>
+
+<div id="login">
+ <div class="side"><a class="brand" data-logo><span><b>Pampa Grain</b><small>CONSULTING</small></span></a>
+  <div><h1>Del campo argentino a más de 130 mercados.</h1><p class="mut">Portal de clientes: precios, calculadora FAS, seguimiento de cargas y documentación por destino.</p></div><p class="mut">© 2026 Pampa Grain Consulting</p></div>
+ <form id="lf" novalidate><h2>Ingresar</h2>
+  <label>Correo electrónico<input id="le" type="email" autocomplete="username" required></label>
+  <label>Contraseña<input id="lp" type="password" autocomplete="current-password" required></label>
+  <div class="err" id="lerr"></div><button class="btn" style="width:100%">Iniciar sesión</button>
+  <p class="hint">Usuarios de prueba:<br>agro.delsur@demo.com · <b>pampa2026</b><br>cooperativa.norte@demo.com · <b>granos123</b></p></form>
+</div>
+
+<div id="app">
+ <aside><a class="brand" data-logo><span><b>Pampa Grain</b><small>CONSULTING</small></span></a>
+  <nav id="nav"></nav><div class="user"><div id="uname"></div><button class="btn ghost" id="out" style="margin-top:10px;width:100%">Cerrar sesión</button></div></aside>
+ <main>
+  <section id="s-panel"><h2 id="hola"></h2><p class="mut">Cotizaciones del dólar en vivo · se actualizan cada 60 s · <span id="dts">cargando…</span></p><div class="grid" id="dol"></div>
+   <h3 style="margin-top:32px">Resumen de tus cargas</h3><div class="grid" id="sum"></div></section>
+
+  <section id="s-precios"><h2>Precios de granos</h2><p class="mut">Referencias FOB puertos Up River y pizarra Rosario (US$/t). Valores de demostración, actualizables desde un backend.</p>
+   <div class="tbl card"><table><thead><tr><th>Producto</th><th>FOB</th><th>Pizarra Rosario</th><th>Var. diaria</th><th>DEX</th><th></th></tr></thead><tbody id="ptb"></tbody></table></div></section>
+
+  <section id="s-fas"><h2>Calculadora FAS</h2><p class="mut">FAS teórico = FOB − derechos de exportación − gastos de fobbing.</p>
+   <div class="two"><div class="card"><label>Producto<select id="fp"></select></label><label>Precio FOB (US$/t)<input id="ff" type="number" step="0.5"></label><label>Derechos de exportación (%)<input id="fd" type="number" step="0.5"></label><label>Gastos de fobbing (US$/t)<input id="fg" type="number" value="12"></label><label>Toneladas<input id="ft" type="number" value="1000"></label></div>
+   <div class="card"><div class="mut">FAS teórico por tonelada</div><div class="res" id="fr"></div><div class="mut" id="fars"></div><div id="fbars" style="margin-top:20px"></div><div style="margin-top:18px"><div class="mut">Total operación</div><div class="big" id="ftot"></div></div></div></div></section>
+
+  <section id="s-cargas"><h2>Mis cargas</h2><p class="mut">Mercadería en tránsito a tu nombre.</p><div class="tbl card"><table><thead><tr><th>Referencia</th><th>Producto</th><th>Toneladas</th><th>Origen → Destino</th><th>Buque</th><th>ETA</th><th>Estado</th></tr></thead><tbody id="ctb"></tbody></table></div></section>
+
+  <section id="s-mapa"><h2>Documentación por destino</h2><p class="mut">Tocá un país del mapa para ver los requisitos de exportación.</p><div id="map"></div><div class="card" id="docs" style="margin-top:16px"><p class="mut">Ningún país seleccionado.</p></div></section>
+
+  <section id="s-news"><h2>Noticias del mercado</h2><div class="tabs"><button class="on" data-n="ar">Argentina</button><button data-n="mu">Mundo</button></div><div class="news" id="nl"></div></section>
+
+  <section id="s-contacto"><h2>Contacto</h2><div class="two"><form class="card" id="cf"><label>Asunto<select id="cs"><option>Cotización de granos</option><option>Consulta sobre una carga</option><option>Documentación de exportación</option><option>Otro</option></select></label><label>Mensaje<textarea id="cm" rows="6" required></textarea></label><button class="btn">Enviar correo</button></form>
+   <div class="card"><h3>Oficina comercial</h3><p>contacto@pampagrainconsulting.com.ar</p><p class="mut">Rosario, Santa Fe · Lunes a viernes, 9 a 18 h</p></div></div></section>
+ </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script></body></html>
